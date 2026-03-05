@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Cartoon World VR</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- A-Frame Core for WebXR -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <!-- A-Frame Environment Component -->
+    <script
+        src="https://unpkg.com/aframe-environment-component@1.3.3/dist/aframe-environment-component.min.js"></script>
+    <!-- A-Frame Extras for movement -->
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
+</head>
+
+<body>
+    <!-- 
+      A-Scene automatically enables WebXR modes (VR/AR). 
+      Fog provides the "misty atmosphere".
+    -->
+    <a-scene xr-mode-ui="enabled: true" background="color: #00c2ff"
+        fog="type: exponential; color: #ffe94a; density: 0.025" renderer="colorManagement: true;">
+
+        <!-- ================= ASSETS ================= -->
+        <a-assets>
+            <!-- Building Mixin (Template for buildings) -->
+            <a-mixin id="wall" material="color: #fff9f0" geometry="primitive: box"></a-mixin>
+            <a-mixin id="roof" material="color: #ff3f6c"
+                geometry="primitive: cone; radiusBottom: 1.5; height: 1.5"></a-mixin>
+            <!-- Tree Mixin -->
+            <a-mixin id="trunk" material="color: #8b4513"
+                geometry="primitive: cylinder; radius: 0.2; height: 1"></a-mixin>
+            <a-mixin id="leaves" material="color: #3ddc84" geometry="primitive: sphere; radius: 1"></a-mixin>
+        </a-assets>
+
+        <!-- ================= SCENE ENVIRONMENT ================= -->
+        <!-- Low poly ground & distant trees -->
+        <a-entity environment="
+        preset: forest; 
+        groundColor: #3ddc84; 
+        groundColor2: #1e824c; 
+        dressing: trees; 
+        dressingAmount: 100; 
+        dressingColor: #4a235a; 
+        dressingScale: 2;
+        skyType: atmosphere; 
+        skyColor: #00c2ff; 
+        horizonColor: #ffe94a;
+        lighting: none;">
+        </a-entity>
+
+        <!-- ================= LIGHTING ================= -->
+        <!-- Warm Golden Hour Light -->
+        <a-light type="ambient" color="#ffffff" intensity="0.5"></a-light>
+        <a-light type="directional" color="#ffe94a" intensity="1.2" position="2 4 1" shadow="cast: true"></a-light>
+
+        <!-- ================= CENTRAL TOWN SQUARE ================= -->
+
+        <!-- Town Cobblestone Base -->
+        <a-cylinder color="#a0a0a0" radius="8" height="0.1" position="0 0.05 -5"></a-cylinder>
+
+        <!-- The Giant Cartoon Fountain -->
+        <a-entity position="0 0 -5" scale="1.5 1.5 1.5">
+            <a-cylinder color="#ff3f6c" radius="2" height="0.5" position="0 0.3 0"></a-cylinder>
+            <a-cylinder color="#ff3f6c" radius="1.5" height="0.5" position="0 0.8 0"></a-cylinder>
+            <a-sphere color="#00c2ff" radius="0.8" position="0 1.5 0"
+                animation="property: position; dir: alternate; dur: 2000; easing: easeInOutSine; loop: true; to: 0 1.9 0">
+            </a-sphere>
+            <a-entity animation="property: rotation; to: 0 360 0; dur: 5000; loop: true; easing: linear">
+                <a-sphere color="#ffe94a" radius="0.15" position="-1.5 2 0"></a-sphere>
+                <a-sphere color="#ffe94a" radius="0.15" position="1.5 2.5 1.5"></a-sphere>
+                <a-sphere color="#ffe94a" radius="0.15" position="0 1.8 -1.5"></a-sphere>
+            </a-entity>
+        </a-entity>
+
+        <!-- ================= BUILDINGS ================= -->
+
+        <!-- Building 1: Bakery (Exaggerated proportions) -->
+        <a-entity position="-6 0 -4" rotation="0 30 0">
+            <a-entity mixin="wall" scale="3 3 3" position="0 1.5 0"></a-entity>
+            <a-entity mixin="roof" scale="1.5 1.5 1.5" position="0 4 0"></a-entity>
+            <!-- Door -->
+            <a-box color="#8b4513" depth="0.1" height="1.5" width="1" position="0 0.75 1.5"></a-box>
+            <!-- Chimney -->
+            <a-box color="#4a235a" width="0.4" depth="0.4" height="2" position="1 4 0"></a-box>
+        </a-entity>
+
+        <!-- Building 2: Clocktower -->
+        <a-entity position="0 0 -10">
+            <a-entity mixin="wall" scale="2 6 2" position="0 3 0"></a-entity>
+            <!-- Clock Face -->
+            <a-cylinder color="#ffe94a" radius="0.8" height="0.1" rotation="90 0 0" position="0 4.5 1"></a-cylinder>
+            <a-entity mixin="roof" scale="1 1.5 1" position="0 6.5 0" color="#4a235a"></a-entity>
+        </a-entity>
+
+        <!-- Building 3: General Store -->
+        <a-entity position="6 0 -5" rotation="0 -45 0">
+            <a-entity mixin="wall" scale="4 2.5 2.5" position="0 1.25 0" material="color: #6495ed"></a-entity>
+            <!-- Wobbly Roof -->
+            <a-box color="#ff3f6c" width="4.5" depth="3" height="0.5" position="0 2.5 0" rotation="0 0 -5"></a-box>
+            <a-box color="#8b4513" depth="0.1" height="1.2" width="0.8" position="0 0.6 1.25"></a-box>
+        </a-entity>
+
+        <!-- Floating Wizard Tower -->
+        <a-entity position="8 5 -12"
+            animation="property: position; dir: alternate; dur: 4000; easing: easeInOutSine; loop: true; to: 8 5.5 -12">
+            <a-cone color="#a0a0a0" radius-bottom="0" radius-top="2" height="2" position="0 -1 0"></a-cone>
+            <a-entity mixin="wall" scale="2 3 2" position="0 1.5 0" material="color: #9370db"></a-entity>
+            <a-entity mixin="roof" scale="1.1 2 1.1" position="0 3.5 0" material="color: #ffe94a"></a-entity>
+        </a-entity>
+
+        <!-- ================= PROPS / NPC ================= -->
+
+        <!-- Stylized Tree -->
+        <a-entity position="-3.5 0 -8">
+            <a-entity mixin="trunk" position="0 0.5 0"></a-entity>
+            <a-entity mixin="leaves" position="0 1.5 0"
+                animation="property: scale; dir: alternate; dur: 2000; easing: easeInOutSine; loop: true; to: 1.1 1.05 1.1"></a-entity>
+        </a-entity>
+
+        <!-- NPC Chicken (Geometric Anthropomorphic) -->
+        <a-entity position="-3 0 -2"
+            animation="property: rotation; dir: alternate; dur: 1500; easing: easeInOutSine; loop: true; to: 0 20 0">
+            <!-- Body -->
+            <a-sphere color="#ffffff" radius="0.6" position="0 0.6 0"></a-sphere>
+            <!-- Head -->
+            <a-sphere color="#ffffff" radius="0.4" position="0 1.3 0"></a-sphere>
+            <!-- Beak -->
+            <a-cone color="#ff8c00" radius-bottom="0.15" height="0.4" rotation="90 0 0" position="0 1.3 0.4"></a-cone>
+            <!-- Comb -->
+            <a-box color="#ff3f6c" width="0.1" height="0.3" depth="0.3" position="0 1.6 0"></a-box>
+            <!-- Eyes -->
+            <a-sphere color="#1a1a2e" radius="0.05" position="-0.15 1.4 0.35"></a-sphere>
+            <a-sphere color="#1a1a2e" radius="0.05" position="0.15 1.4 0.35"></a-sphere>
+            <!-- Bouncy animation for walking effect -->
+            <a-entity
+                animation="property: position; dir: alternate; dur: 300; easing: easeInOutSine; loop: true; to: 0 0.1 0"></a-entity>
+        </a-entity>
+
+        <!-- Interactive Bouncing Pumpkin Prop -->
+        <a-sphere color="#ff8c00" radius="0.4" position="3 0.4 -2"
+            animation="property: position; dir: alternate; dur: 800; easing: easeInQuad; loop: true; to: 3 1.2 -2">
+            <a-cylinder color="#3ddc84" radius="0.05" height="0.2" position="0 0.4 0"></a-cylinder>
+        </a-sphere>
+
+        <!-- Wobbly Signpost -->
+        <a-entity position="2 0 -2.5" rotation="0 -30 0">
+            <a-cylinder color="#8b4513" radius="0.1" height="2" position="0 1 0"></a-cylinder>
+            <a-box color="#ffe94a" depth="0.1" height="0.5" width="1.5" position="0.2 1.5 0"
+                animation="property: rotation; dir: alternate; dur: 600; easing: easeInOutSine; loop: true; to: 0 0 5"></a-box>
+        </a-entity>
+
+        <!-- ================= PLAYER / CAMERA ================= -->
+        <a-entity id="rig" movement-controls="speed: 0.2;" position="0 0 0">
+            <a-entity camera position="0 1.6 0" look-controls="pointerLockEnabled: false"></a-entity>
+
+            <!-- VR Hands -->
+            <a-entity laser-controls="hand: left" raycaster="objects: .clickable; far: 20"></a-entity>
+            <a-entity laser-controls="hand: right" raycaster="objects: .clickable; far: 20"></a-entity>
+        </a-entity>
+
+    </a-scene>
+</body>
+
+</html>
